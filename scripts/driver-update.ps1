@@ -466,6 +466,17 @@ function Enable-GuestNetworkAccess {
     catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
     try {
         $currentVal = $null
+        try { $currentVal = Get-ItemPropertyValue -Path $policyPath -Name 'RequireSecuritySignature' -ErrorAction SilentlyContinue } catch { }
+        if ($currentVal -eq 0) { Write-Status OK "RequireSecuritySignature already 0." }
+        else {
+            Set-ItemProperty -Path $servicePath -Name 'RequireSecuritySignature' -Value 0 -Type DWord -Force
+            Write-Status OK "RequireSecuritySignature set to 0."
+            $changes++
+        }
+    }
+    catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
+    try {
+        $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $servicePath -Name 'ServiceDll' -ErrorAction SilentlyContinue } catch { }
         if ($currentVal -eq 'C:\WINDOWS/system32/wkssvc.dll') { Write-Status OK "ServiceDll set to wkssvc.dll" }
         else {
@@ -478,6 +489,18 @@ function Enable-GuestNetworkAccess {
     try {
         $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $servicePath -Name 'EnableSecuritySignature' -ErrorAction SilentlyContinue } catch { }
+        if ($currentVal -eq 0) { Write-Status OK "EnableSecuritySignature already 0." }
+        else {
+            Set-ItemProperty -Path $servicePath -Name 'EnableSecuritySignature' -Value 0 -Type DWord -Force
+            Write-Status OK "EnableSecuritySignature set to 0."
+            $changes++
+        }
+    }
+    catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
+        catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
+    try {
+        $currentVal = $null
+        try { $currentVal = Get-ItemPropertyValue -Path $policyPath -Name 'EnableSecuritySignature' -ErrorAction SilentlyContinue } catch { }
         if ($currentVal -eq 0) { Write-Status OK "EnableSecuritySignature already 0." }
         else {
             Set-ItemProperty -Path $servicePath -Name 'EnableSecuritySignature' -Value 0 -Type DWord -Force
