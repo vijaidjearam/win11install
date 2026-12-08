@@ -474,6 +474,7 @@ function Enable-GuestNetworkAccess {
             $changes++
         }
     }
+    catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
     try {
         $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $servicePath -Name 'EnableSecuritySignature' -ErrorAction SilentlyContinue } catch { }
