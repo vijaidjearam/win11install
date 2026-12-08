@@ -464,7 +464,7 @@ function Enable-GuestNetworkAccess {
         }
     }
     catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
-    try {
+     try {
         $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $policyPath -Name 'RequireSecuritySignature' -ErrorAction SilentlyContinue } catch { }
         if ($currentVal -eq 0) { Write-Status OK "RequireSecuritySignature already 0." }
@@ -497,7 +497,6 @@ function Enable-GuestNetworkAccess {
         }
     }
     catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
-        catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
     try {
         $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $policyPath -Name 'EnableSecuritySignature' -ErrorAction SilentlyContinue } catch { }
