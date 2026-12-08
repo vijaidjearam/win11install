@@ -466,6 +466,16 @@ function Enable-GuestNetworkAccess {
     catch { Write-Status ERROR "Failed: $($_.Exception.Message)" }
     try {
         $currentVal = $null
+        try { $currentVal = Get-ItemPropertyValue -Path $servicePath -Name 'ServiceDll' -ErrorAction SilentlyContinue } catch { }
+        if ($currentVal -eq 'C:\WINDOWS/system32/wkssvc.dll') { Write-Status OK "ServiceDll set to wkssvc.dll" }
+        else {
+            Set-ItemProperty -Path $servicePath -Name 'ServiceDll' -Value "%SystemRoot%/system32/wkssvc.dll" -Type ExpandString -Force
+            Write-Status OK "ServiceDll set to wkssvc.dll"
+            $changes++
+        }
+    }
+    try {
+        $currentVal = $null
         try { $currentVal = Get-ItemPropertyValue -Path $servicePath -Name 'EnableSecuritySignature' -ErrorAction SilentlyContinue } catch { }
         if ($currentVal -eq 0) { Write-Status OK "EnableSecuritySignature already 0." }
         else {
